@@ -1,0 +1,66 @@
+:root { --hijau: #1f5c45; --hijau-tua: #16432f; --krem: #f7f5f0; --garis: #e6e2d8; }
+body { background: var(--krem) !important; color: #26302b; font-family: "Plus Jakarta Sans", system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+h1, h2 { font-weight: 700; color: var(--hijau-tua); }
+a { color: var(--hijau); text-underline-offset: 3px; }
+
+.navbar { background: var(--hijau-tua) !important; padding-block: .8rem; }
+.navbar-brand { font-weight: 800; font-size: 1.35rem; }
+.navbar .link-light { text-decoration: none; font-weight: 500; }
+.navbar .link-light:hover { text-decoration: underline; }
+
+.card, .list-group, .table-responsive { border: 1px solid var(--garis); border-radius: 14px; box-shadow: 0 2px 10px rgba(30, 50, 40, .05); }
+.table-responsive { background: #fff; }
+.table { margin: 0; --bs-table-bg: transparent; }
+.table th { background: #eef3ef; font-size: .85rem; white-space: nowrap; }
+.table td, .table th { padding: .85rem 1rem; vertical-align: middle; }
+.table img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+
+.row .card { overflow: hidden; transition: box-shadow .2s; }
+.row .card:hover { box-shadow: 0 8px 22px rgba(30, 50, 40, .12); }
+.card-img-top, .card > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card > img.img-fluid { border-radius: 8px; }
+
+.btn { border-radius: 9px; font-weight: 600; }
+.btn-success { --bs-btn-bg: var(--hijau); --bs-btn-border-color: var(--hijau); --bs-btn-hover-bg: var(--hijau-tua); --bs-btn-hover-border-color: var(--hijau-tua); }
+.form-control, .form-select { border-radius: 9px; border-color: #d5d0c4; padding: .6rem .8rem; }
+.form-control:focus, .form-select:focus { border-color: var(--hijau); box-shadow: 0 0 0 .2rem rgba(31, 92, 69, .15); }
+form.card.col-md-6, form.card.col-md-7 { margin-inline: auto; padding: 1.75rem; }
+main:has(input[name="password"]) > h1, main:has(input[name="password"]) > p { text-align: center; }
+
+footer { border-top: 1px solid var(--garis); color: #6b746f; font-size: .85rem; }
+
+.hero { background: var(--hijau); color: #fff; border-radius: 18px; padding: 2.25rem; margin-bottom: 1.5rem; }
+.hero h2 { color: #fff; font-size: 1.8rem; }
+.chip { display: inline-block; padding: .4rem 1rem; border: 1px solid var(--garis); border-radius: 99px; background: #fff; text-decoration: none; }
+.chip.aktif { background: var(--hijau); color: #fff; }
+.foto-kosong { aspect-ratio: 4 / 3; display: grid; place-items: center; background: #e8efe9; color: var(--hijau); font-size: 3rem; font-weight: 800; }
+.row .card:hover { transform: translateY(-5px); }
+.row .card { transition: transform .2s, box-shadow .2s; }
+@keyframes muncul { from { opacity: 0; transform: translateY(10px); } }
+main > * { animation: muncul .4s ease both; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.stat { border-top: 5px solid var(--warna) !important; }
+.stat .ikon { font-size: 1.8rem; }
+.stat strong { font-size: 2.2rem; color: var(--warna); line-height: 1.1; }
+
+/* Judul halaman */
+main:not(:has(.hero)) > h1 { background: #fff; border: 1px solid var(--garis); border-left: 8px solid var(--hijau); border-radius: 14px; padding: 1.1rem 1.4rem; margin-bottom: 1.25rem !important; }
+/* Tabel dan tombol aksi */
+.table th { background: var(--hijau); color: #fff; }
+.table tr:hover td { background: #f1f7f3; }
+td a, td .btn-link { display: inline-block; padding: .25rem .7rem; margin: .1rem; border: 1px solid currentColor; border-radius: 8px; font-size: .85rem; font-weight: 600; text-decoration: none !important; }
+td a:hover { background: var(--hijau); color: #fff; }
+td .btn-link:hover { background: #dc3545; color: #fff !important; }
+main > a.btn-success::before { content: "+ "; }
+.list-group-item { padding: .9rem 1.2rem; }
+.navbar a.sekarang { border-bottom: 3px solid #f4c95d; text-decoration: none; }
+
+/* Notifikasi dan konfirmasi */
+.alert { border: 0; border-left: 6px solid; border-radius: 12px; font-weight: 500; }
+.alert-success { border-color: #198754; }
+.alert-danger { border-color: #dc3545; }
+dialog.konfirmasi { border: 0; border-radius: 16px; padding: 1.75rem; width: min(92vw, 380px); text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, .25); }
+dialog.konfirmasi::backdrop { background: rgba(15, 35, 25, .55); }
+dialog.konfirmasi .tanda { width: 56px; height: 56px; margin: 0 auto 1rem; display: grid; place-items: center; border-radius: 50%; background: #fff3cd; color: #8a6100; font-size: 1.8rem; font-weight: 800; }
