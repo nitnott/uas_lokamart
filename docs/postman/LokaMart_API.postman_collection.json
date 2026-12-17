@@ -1,0 +1,572 @@
+{
+ "info": {
+  "name": "LokaMart API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base_url",
+   "value": "http://127.0.0.1:8000"
+  },
+  {
+   "key": "token_admin",
+   "value": ""
+  },
+  {
+   "key": "token_pelanggan",
+   "value": ""
+  },
+  {
+   "key": "produk_id",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "1. Login admin",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/login",
+    "auth": {
+     "type": "noauth"
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"admin@lokamart.test\",\n  \"password\": \"password\"\n}"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/login",
+      "auth": {
+       "type": "noauth"
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"admin@lokamart.test\",\n  \"password\": \"password\"\n}"
+      }
+     },
+     "code": 200,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": {\"token\": \"1|contoh\", \"role\": \"admin\"}}"
+    }
+   ],
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const j = pm.response.json(); if (j.data) pm.collectionVariables.set('token_admin', j.data.token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "2. Login pelanggan",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/login",
+    "auth": {
+     "type": "noauth"
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"pelanggan1@lokamart.test\",\n  \"password\": \"password\"\n}"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/login",
+      "auth": {
+       "type": "noauth"
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"pelanggan1@lokamart.test\",\n  \"password\": \"password\"\n}"
+      }
+     },
+     "code": 200,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": {\"token\": \"1|contoh\", \"role\": \"pelanggan\"}}"
+    }
+   ],
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const j = pm.response.json(); if (j.data) pm.collectionVariables.set('token_pelanggan', j.data.token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "3. Daftar produk",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/products",
+    "auth": {
+     "type": "noauth"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/products",
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "code": 200,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": []}"
+    }
+   ]
+  },
+  {
+   "name": "4. Filter produk",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/products?cari=kopi&harga_max=50000&per_page=5",
+    "auth": {
+     "type": "noauth"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/products?cari=kopi&harga_max=50000&per_page=5",
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "code": 200,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": []}"
+    }
+   ]
+  },
+  {
+   "name": "5. Detail produk",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/products/1",
+    "auth": {
+     "type": "noauth"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/products/1",
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "code": 200,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": {\"id\": 1}}"
+    }
+   ]
+  },
+  {
+   "name": "6. Tambah produk",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/products",
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token_admin}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"kategori_id\": 1,\n  \"nama_produk\": \"Madu Hutan\",\n  \"kode_produk\": \"API-001\",\n  \"deskripsi\": \"Madu asli\",\n  \"harga\": 50000,\n  \"stok\": 10,\n  \"status\": \"aktif\"\n}"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/products",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token_admin}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"kategori_id\": 1,\n  \"nama_produk\": \"Madu Hutan\",\n  \"kode_produk\": \"API-001\",\n  \"deskripsi\": \"Madu asli\",\n  \"harga\": 50000,\n  \"stok\": 10,\n  \"status\": \"aktif\"\n}"
+      }
+     },
+     "code": 201,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": {\"id\": 11}}"
+    }
+   ],
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const j = pm.response.json(); if (j.data) pm.collectionVariables.set('produk_id', j.data.id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "7. Ubah produk",
+   "request": {
+    "method": "PUT",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/products/{{produk_id}}",
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token_admin}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"kategori_id\": 1,\n  \"nama_produk\": \"Madu Hutan\",\n  \"kode_produk\": \"API-001\",\n  \"deskripsi\": \"Madu asli\",\n  \"harga\": 50000,\n  \"stok\": 20,\n  \"status\": \"aktif\"\n}"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/products/{{produk_id}}",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token_admin}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"kategori_id\": 1,\n  \"nama_produk\": \"Madu Hutan\",\n  \"kode_produk\": \"API-001\",\n  \"deskripsi\": \"Madu asli\",\n  \"harga\": 50000,\n  \"stok\": 20,\n  \"status\": \"aktif\"\n}"
+      }
+     },
+     "code": 200,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": {\"id\": 11, \"stok\": 20}}"
+    }
+   ]
+  },
+  {
+   "name": "8. Hapus produk",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/products/{{produk_id}}",
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token_admin}}"
+      }
+     ]
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/products/{{produk_id}}",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token_admin}}"
+        }
+       ]
+      }
+     },
+     "code": 200,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": null}"
+    }
+   ]
+  },
+  {
+   "name": "9. Checkout",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/checkout",
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token_pelanggan}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"alamat_pengiriman\": \"Jl. Raya Serpong\",\n  \"items\": [\n    {\n      \"produk_id\": 1,\n      \"jumlah\": 1\n    }\n  ]\n}"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/checkout",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token_pelanggan}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"alamat_pengiriman\": \"Jl. Raya Serpong\",\n  \"items\": [\n    {\n      \"produk_id\": 1,\n      \"jumlah\": 1\n    }\n  ]\n}"
+      }
+     },
+     "code": 201,
+     "body": "{\"success\": true, \"message\": \"Request berhasil\", \"data\": {\"total_harga\": \"15000.00\", \"status\": \"menunggu\"}}"
+    }
+   ]
+  },
+  {
+   "name": "10. Checkout stok kurang",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Accept",
+      "value": "application/json"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base_url}}/api/v1/checkout",
+    "auth": {
+     "type": "bearer",
+     "bearer": [
+      {
+       "key": "token",
+       "value": "{{token_pelanggan}}"
+      }
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"alamat_pengiriman\": \"Jl. Raya Serpong\",\n  \"items\": [\n    {\n      \"produk_id\": 1,\n      \"jumlah\": 99999\n    }\n  ]\n}"
+    }
+   },
+   "response": [
+    {
+     "name": "Contoh (ilustrasi)",
+     "originalRequest": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{base_url}}/api/v1/checkout",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token_pelanggan}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"alamat_pengiriman\": \"Jl. Raya Serpong\",\n  \"items\": [\n    {\n      \"produk_id\": 1,\n      \"jumlah\": 99999\n    }\n  ]\n}"
+      }
+     },
+     "code": 422,
+     "body": "{\"success\": false, \"message\": \"Validasi gagal.\", \"data\": {\"keranjang\": [\"Stok tidak cukup\"]}}"
+    }
+   ]
+  }
+ ]
+}
